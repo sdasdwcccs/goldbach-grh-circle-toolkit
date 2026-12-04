@@ -187,6 +187,136 @@
       ]
     },
     {
+      "id": "BesselJAnalysisKit",
+      "kind": "lean",
+      "stage": "harmonic",
+      "summary": "Bessel J 级数微分恒等式、微分方程与阶数递推",
+      "path": "lean/GoldbachCircleToolkit/BesselJAnalysisKit.lean",
+      "symbols": ["besselJ_int_ode", "besselJ_int_deriv_recurrence"],
+      "import": "GoldbachCircleToolkit.BesselJAnalysisKit",
+      "imports": ["Mathlib.Analysis.SpecialFunctions.Bessel", "Mathlib.Analysis.Calculus.FDeriv.Analytic"]
+    },
+    {
+      "id": "BesselJRealnessKit",
+      "kind": "lean",
+      "stage": "harmonic",
+      "summary": "实参数、整数阶 Bessel J 的实值性",
+      "path": "lean/GoldbachCircleToolkit/BesselJRealnessKit.lean",
+      "symbols": ["conj_besselJ_int_order"],
+      "import": "GoldbachCircleToolkit.BesselJRealnessKit",
+      "imports": ["Mathlib.Analysis.SpecialFunctions.Bessel"]
+    },
+    {
+      "id": "ModifiedBesselKKit",
+      "kind": "lean",
+      "stage": "harmonic",
+      "summary": "修正 Bessel K 积分定义、收敛性、正性和 Gaussian 界",
+      "path": "lean/GoldbachCircleToolkit/ModifiedBesselKKit.lean",
+      "symbols": ["value", "convergent_of_pos", "value_le_scaled_gaussian_tail"],
+      "import": "GoldbachCircleToolkit.ModifiedBesselKKit",
+      "imports": ["Mathlib"]
+    },
+    {
+      "id": "BesselKDerivativesKit",
+      "kind": "lean",
+      "stage": "harmonic",
+      "summary": "修正 Bessel K 积分对参数的一阶和二阶求导",
+      "path": "lean/GoldbachCircleToolkit/BesselKDerivativesKit.lean",
+      "symbols": ["hasDerivAt_value", "hasDerivAt_deriv_value"],
+      "import": "GoldbachCircleToolkit.BesselKDerivativesKit",
+      "imports": ["GoldbachCircleToolkit.ModifiedBesselKKit", "Mathlib.Analysis.Calculus.ParametricIntegral"]
+    },
+    {
+      "id": "BesselKOdeKit",
+      "kind": "lean",
+      "stage": "harmonic",
+      "summary": "积分定义的修正 Bessel K 微分方程与阶数递推",
+      "path": "lean/GoldbachCircleToolkit/BesselKOdeKit.lean",
+      "symbols": ["modifiedBessel_differential_equation", "order_recurrence"],
+      "import": "GoldbachCircleToolkit.BesselKOdeKit",
+      "imports": ["GoldbachCircleToolkit.BesselKDerivativesKit", "Mathlib.Analysis.SpecialFunctions.Gaussian.PoissonSummation", "Mathlib.MeasureTheory.Integral.IntegralEqImproper"]
+    },
+    {
+      "id": "BesselKImaginaryOrderKit",
+      "kind": "lean",
+      "stage": "harmonic",
+      "summary": "纯虚阶修正 Bessel K 的积分求导与微分方程",
+      "path": "lean/GoldbachCircleToolkit/BesselKImaginaryOrderKit.lean",
+      "symbols": ["imaginaryOrder_differential_equation"],
+      "import": "GoldbachCircleToolkit.BesselKImaginaryOrderKit",
+      "imports": ["GoldbachCircleToolkit.BesselKOdeKit", "Mathlib.Analysis.Calculus.ParametricIntegral"]
+    },
+    {
+      "id": "MixedLargeSieveKit",
+      "kind": "lean",
+      "stage": "harmonic",
+      "summary": "有限能量证书与混合 Cauchy 大筛接口",
+      "path": "lean/GoldbachCircleToolkit/MixedLargeSieveKit.lean",
+      "symbols": ["mixed_cauchy", "hybrid_large_sieve_of_certificate"],
+      "import": "GoldbachCircleToolkit.MixedLargeSieveKit",
+      "imports": ["Mathlib"]
+    },
+    {
+      "id": "DIHybridLargeSieveKit",
+      "kind": "lean",
+      "stage": "harmonic",
+      "summary": "DI (5.1) 有限频率表达式、同余 Parseval、高斯 Fourier 核与已证明的初等界",
+      "path": "lean/GoldbachCircleToolkit/DIHybridLargeSieveKit.lean",
+      "symbols": ["sum_normSq_addCharPolynomial_eq", "integral_exp_neg_gaussian_mul_exp_I_frequency", "norm_integral_exp_neg_gaussian_mul_exp_I_frequency", "intervalIntegral_le_gaussian_weighted", "phasePoly_gaussian_integral", "log_gap_of_dyadic_indices", "dyadicMultiplesCard_le_floor_div", "dyadicMultiplesCard_le", "sqrt_gcd_le_divisor_sum", "sum_symmetric_weight_le_of_rows", "dyadic_sqrt_gcd_row_sum_le", "dyadic_gcd_weighted_energy_le", "gaussian_kernel_quadratic_bound", "intervalIntegral_phasePoly_energy_le", "completeFareyHybridIntegrand_eq_residueClassEnergy", "logarithmicResiduePolynomial_energy_le", "completeFareyHybridEnergy_le_explicit_gaussian_bound", "fareyHybridEnergy_le_explicit_gaussian_bound", "fareyHybridLargeSieveStatement_proved", "fareyHybridEnergy_trivial_bound", "fareyHybridLargeSieveStatement"],
+      "import": "GoldbachCircleToolkit.DIHybridLargeSieveKit",
+      "imports": ["GoldbachCircleToolkit.KloostermanDispersionKit", "GoldbachCircleToolkit.MixedLargeSieveKit", "Mathlib", "Mathlib.MeasureTheory.Measure.Lebesgue.Basic"]
+    },
+    {
+      "id": "DIProposition3Kit",
+      "kind": "lean",
+      "stage": "harmonic",
+      "summary": "DI Proposition 3 有限二次型范数界基础；cusp Kloosterman 核估计仍待形式化",
+      "path": "lean/GoldbachCircleToolkit/DIProposition3Kit.lean",
+      "symbols": ["quadraticForm", "norm_quadraticForm_le_l1_sq", "norm_quadraticForm_le_card_mul_energy", "diOscillatoryPhase", "norm_bilinearKloostermanForm_le_card_mul_energy", "norm_proposition3B_le_weil_gcd_energy"],
+      "import": "GoldbachCircleToolkit.DIProposition3Kit",
+      "imports": ["GoldbachCircleToolkit.DIHybridLargeSieveKit", "Mathlib"]
+    },
+    {
+      "id": "DICuspKloostermanKit",
+      "kind": "lean",
+      "stage": "harmonic",
+      "summary": "DI Lemma 2.5 cusp 有限和模型、一般兼容 CRT 构造与条件性初等界；(2.16) 第二个逆元余数尚未形式化，Lemma 2.6 仍待证明",
+      "path": "lean/GoldbachCircleToolkit/DICuspKloostermanKit.lean",
+      "symbols": ["CuspParameters", "exists_nat_crt_below_of_dvd", "AlphaSelector", "AlphaSelector.alpha_spec", "cuspKloostermanSum", "cuspKloostermanSum_norm_le_modulusC", "norm_bilinearForm_le_modulus_card_mul_energy", "cuspProposition3B", "cuspProposition3B_eq_double_sum", "norm_cuspProposition3B_le_modulus_card_energy"],
+      "import": "GoldbachCircleToolkit.DICuspKloostermanKit",
+      "imports": ["GoldbachCircleToolkit.DIProposition3Kit", "Mathlib"]
+    },
+    {
+      "id": "DIMellinSeparationKit",
+      "kind": "lean",
+      "stage": "harmonic",
+      "summary": "DI 几何平均权重的 Mellin 反演与有限双线性和分离变量",
+      "path": "lean/GoldbachCircleToolkit/DIMellinSeparationKit.lean",
+      "symbols": ["cpow_sqrt_mul_div_separates", "mellinInv_geometricMean_eq_separated", "mellinInversion_geometricMean_separates", "finite_bilinear_mellin_separation"],
+      "import": "GoldbachCircleToolkit.DIMellinSeparationKit",
+      "imports": ["Mathlib.Analysis.MellinInversion"]
+    },
+    {
+      "id": "DIMellinSchwartzKit",
+      "kind": "lean",
+      "stage": "harmonic",
+      "summary": "紧支撑光滑对数剖面的 Mellin 竖直可积性与显式多项式衰减",
+      "path": "lean/GoldbachCircleToolkit/DIMellinSchwartzKit.lean",
+      "symbols": ["logMellinProfile", "mellin_line_eq_fourier_schwartzLogProfile", "verticalIntegrable_mellin_of_schwartzLogProfile", "verticalIntegrable_mellin_of_smooth_compact_logProfile", "mellin_norm_decay_of_smooth_compact_logProfile"],
+      "import": "GoldbachCircleToolkit.DIMellinSchwartzKit",
+      "imports": ["Mathlib.Analysis.MellinInversion", "Mathlib.Analysis.Distribution.SchwartzSpace.Fourier", "Mathlib.Analysis.Fourier.FourierTransformDeriv", "Mathlib.Data.ENat.Monoid"]
+    },
+    {
+      "id": "DIDyadicCutoffKit",
+      "kind": "lean",
+      "stage": "harmonic",
+      "summary": "DI dyadic bump、振荡权 Mellin 反演及有限双线性和分离",
+      "path": "lean/GoldbachCircleToolkit/DIDyadicCutoffKit.lean",
+      "symbols": ["dyadicLogBump", "dyadicCutoff", "dyadicCutoff_eq_one", "dyadicOscillatoryWeight", "verticalIntegrable_mellin_dyadicOscillatoryWeight", "mellin_norm_decay_dyadicOscillatoryWeight", "mellinConvergent_dyadicOscillatoryWeight", "continuousAt_dyadicOscillatoryWeight", "mellinInversion_geometricMean_dyadicOscillatoryWeight", "finite_bilinear_dyadicOscillatoryWeight_separation"],
+      "import": "GoldbachCircleToolkit.DIDyadicCutoffKit",
+      "imports": ["Mathlib.Analysis.Calculus.BumpFunction.FiniteDimension", "GoldbachCircleToolkit.DIMellinSeparationKit", "GoldbachCircleToolkit.DIMellinSchwartzKit"]
+    },
+    {
       "id": "WeilDispersionKit",
       "kind": "lean",
       "stage": "residue",
@@ -970,6 +1100,23 @@
       "stage": "verify",
       "summary": "垃圾值陷阱指南：桌面事件（Li–Liu 反证、Ratios 空真结案）、审计规则、陈述撰写守卫清单",
       "path": "docs/JUNK_VALUES.md"
+    },
+    {
+      "id": "KuznetsovBesselTransformsKit",
+      "kind": "lean",
+      "stage": "harmonic",
+      "summary": "定义 DI Kuznetsov 三种 Bessel 变换并证明紧区间局部及紧支撑全轴可积",
+      "path": "lean/GoldbachCircleToolkit/KuznetsovBesselTransformsKit.lean",
+      "symbols": ["holomorphicTransform", "maassJTransform", "maassKTransform", "holomorphicPositiveAxisTransform", "maassJPositiveAxisTransform", "maassKPositiveAxisTransform", "besselJKernel_integrableOn", "maassJKernel_integrableOn", "besselKKernel_integrableOn", "besselJKernel_integrable_of_compact_support", "maassJKernel_integrable_of_compact_support", "besselKKernel_integrable_of_compact_support"],
+      "import": "GoldbachCircleToolkit.KuznetsovBesselTransformsKit",
+      "imports": ["GoldbachCircleToolkit.BesselJAnalysisKit", "GoldbachCircleToolkit.BesselKImaginaryOrderKit", "Mathlib"]
+    },
+    {
+      "id": "BESSEL_KUZNETSOV_DI",
+      "kind": "document",
+      "stage": "harmonic",
+      "summary": "Bessel J/K、Kuznetsov 与 DI 混合大筛的已证和未证边界",
+      "path": "docs/BESSEL_KUZNETSOV_DI.md"
     }
   ]
 }
